@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>گیم‌زون | مرجع بازی‌ها</title>
+<meta name="claude:search" content="سایت گیمینگ فارسی با حدود ۱۰۰ بازی و کاور، اخبار بازی، پنل مدیریت، پنل پشتیبانی و ربات پاسخگو درباره بازی‌ها. تم نئونی بنفش، قرمز و زرد. شبیه ویکی و کاتالوگ بازی.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--p:#a855f7;--r:#ef4444;--y:#facc15;--bg:#0a0612;--card:#150c24;--tx:#f3e8ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 20%,rgba(168,85,247,.45),transparent 40%),radial-gradient(circle at 85% 30%,rgba(239,68,68,.4),transparent 40%),radial-gradient(circle at 50% 95%,rgba(250,204,21,.28),transparent 45%),var(--bg);animation:pulse 8s ease-in-out infinite alternate}
+@keyframes pulse{to{filter:hue-rotate(25deg) brightness(1.15)}}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 5vw;border-bottom:1px solid #a855f755;background:#0a0612aa;backdrop-filter:blur(8px);position:sticky;top:0;z-index:5}
+h1{margin:0;font-size:1.7rem;font-weight:900;background:linear-gradient(90deg,var(--p),var(--r),var(--y));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 20px #a855f766}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;color:inherit}
+nav button,.btn{background:#1c1030;border:1px solid var(--p);padding:8px 14px;border-radius:10px;cursor:pointer;transition:.2s}
+nav button.on,.btn:hover,nav button:hover{background:var(--p);box-shadow:0 0 14px var(--p)}
+.btn.red{border-color:var(--r)}.btn.red:hover{background:var(--r);box-shadow:0 0 14px var(--r)}
+main{padding:20px 5vw 90px;max-width:1300px;margin:auto}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+input,select,textarea{background:#12091f;border:1px solid #a855f777;border-radius:10px;padding:9px 12px;min-width:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y);box-shadow:0 0 10px #facc1566}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.g{background:var(--card);border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid #a855f733;transition:.25s}
+.g:hover{transform:translateY(-5px);border-color:var(--y);box-shadow:0 0 18px #ef444488}
+.cv{height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:8px;position:relative}
+.cv b{font-size:2.4rem;filter:drop-shadow(0 0 8px #000)}.cv span{font-size:.78rem;direction:ltr;font-weight:700;text-shadow:0 1px 4px #000}
+.gi{padding:9px 10px;font-size:.85rem}.gi small{color:#c4b5fd;display:block}
+h2{margin:30px 0 12px;font-size:1.3rem;color:var(--y)}
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.n{background:var(--card);border-right:4px solid var(--r);border-radius:10px;padding:12px}
+.n small{color:#fca5a5}.n p{margin:6px 0 0;font-size:.9rem;color:#ddd6fe}
+.panel{display:none;background:#150c24dd;border:1px solid var(--p);border-radius:16px;padding:18px;box-shadow:0 0 25px #a855f744}
+.panel.on{display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 10px;background:#0f0819;border-radius:8px;margin:5px 0;font-size:.9rem}
+.tk{background:#0f0819;border-radius:10px;padding:10px;margin:8px 0;border-right:4px solid var(--y)}
+.tk.done{border-color:#22c55e}
+#ov{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#ov.on{display:flex}
+#md{background:var(--card);border:1px solid var(--y);border-radius:16px;max-width:460px;width:100%;overflow:hidden;box-shadow:0 0 30px #facc1555}
+#md .cv{height:200px}#md .bd{padding:16px;line-height:1.9}
+#bot{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10}
+#bt{width:56px;height:56px;border-radius:50%;border:2px solid var(--y);background:linear-gradient(135deg,var(--p),var(--r));font-size:1.6rem;cursor:pointer;box-shadow:0 0 18px var(--p)}
+#bx{display:none;position:absolute;bottom:68px;left:0;width:min(320px,88vw);background:var(--card);border:1px solid var(--p);border-radius:14px;overflow:hidden}
+#bx.on{display:block}
+#ms{height:260px;overflow-y:auto;padding:10px;font-size:.88rem}
+.m{margin:6px 0;padding:8px 10px;border-radius:10px;max-width:90%;line-height:1.7}
+.m.u{background:#3b1d6b;margin-right:auto;margin-left:0}.m.b{background:#2a1020;border:1px solid #ef444466}
+#bf{display:flex;gap:6px;padding:8px;border-top:1px solid #a855f755}#bf input{flex:1}
+@media(max-width:600px){h1{font-size:1.3rem}.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<header><h1>🎮 گیم‌زون</h1>
+<nav><button class="on" data-t="home">بازی‌ها</button><button data-t="admin">پنل مدیریت</button><button data-t="sup">پنل پشتیبانی</button></nav></header>
+<main>
+<section id="home" class="panel on" style="background:none;border:0;box-shadow:none;padding:0">
+<div class="tools"><input id="q" placeholder="جستجوی بازی..." style="flex:1;min-width:160px"><select id="gf"><option value="">همه ژانرها</option></select></div>
+<div class="grid" id="gr"></div>
+<h2>📰 اخبار بازی‌ها</h2><div class="news" id="nw"></div>
+<h2>🛟 ارسال درخواست پشتیبانی</h2>
+<div class="row"><input id="tn" placeholder="نام شما"><input id="tm" placeholder="پیام شما" style="flex:1"><button class="btn red" id="ts">ارسال</button></div>
+<small id="tr" style="color:#86efac"></small>
+</section>
+<section id="admin" class="panel">
+<h2 style="margin-top:0">⚙️ پنل مدیریت</h2>
+<b>افزودن بازی</b>
+<div class="row"><input id="an" placeholder="نام بازی"><select id="ag"></select><input id="ay" type="number" placeholder="سال" style="width:100px"><button class="btn" id="aa">افزودن</button></div>
+<b>افزودن خبر</b>
+<div class="row"><input id="nt" placeholder="تیتر"><input id="nb" placeholder="متن خبر" style="flex:1"><button class="btn" id="na">انتشار</button></div>
+<b>اخبار</b><div id="nl"></div>
+<b>بازی‌های اضافه‌شده</b><div id="cl"></div>
+<small style="color:#c4b5fd">تغییرات در همین مرورگر ذخیره می‌شود.</small>
+</section>
+<section id="sup" class="panel">
+<h2 style="margin-top:0">🎧 پنل پشتیبانی</h2><div id="tl"></div>
+</section>
+</main>
+<div id="ov"><div id="md"></div></div>
+<div id="bot"><div id="bx"><div id="ms"></div><form id="bf" onsubmit="return false"><input id="bi" placeholder="مثلا: بازی God of War چطوره؟"><button class="btn" id="bs">➤</button></form></div><button id="bt">🤖</button></div>
+<script>
+const GN={A:["اکشن-ماجراجویی","⚔️","بازی اکشن-ماجراجویی با داستان قوی و مبارزه‌های هیجان‌انگیز"],R:["نقش‌آفرینی","🧙","بازی نقش‌آفرینی با دنیای وسیع، شخصیت‌پردازی و ماموریت‌های فراوان"],S:["تیراندازی","🔫","بازی تیراندازی سریع و رقابتی با تمرکز بر دقت و واکنش"],P:["پلتفرمر","🍄","بازی پلتفرمر با پرش، معما و طراحی مرحله‌های خلاقانه"],C:["مسابقه‌ای","🏎️","بازی ماشین‌سواری با حس رانندگی و پیست‌های متنوع"],T:["استراتژی","♟️","بازی استراتژیک که نیاز به برنامه‌ریزی و تصمیم‌گیری هوشمندانه دارد"],H:["ترسناک","👻","بازی ترسناک با فضای تاریک و لحظه‌های پراسترس"],X:["ورزشی","⚽","بازی ورزشی با گیم‌پلی رقابتی و حس مسابقه واقعی"],O:["جهان‌باز","🌍","بازی جهان‌باز با آزادی عمل و کشف دنیای بزرگ"],I:["ایندی","💎","بازی مستقل با ایده‌ای متفاوت و سبک هنری خاص"],F:["مبارزه‌ای","🥊","بازی مبارزه‌ای با کمبوهای متنوع و رقابت تن‌به‌تن"]};
+const RAW="The Witcher 3|R|2015;Elden Ring|R|2022;Red Dead Redemption 2|O|2018;GTA V|O|2013;Cyberpunk 2077|R|2020;Skyrim|R|2011;Baldur's Gate 3|R|2023;God of War|A|2018;God of War Ragnarok|A|2022;The Last of Us|A|2013;The Last of Us Part II|A|2020;Horizon Zero Dawn|O|2017;Marvel's Spider-Man|A|2018;Ghost of Tsushima|A|2020;Uncharted 4|A|2016;Bloodborne|R|2015;Dark Souls III|R|2016;Sekiro|A|2019;Hollow Knight|P|2017;Celeste|P|2018;Hades|I|2020;Stardew Valley|I|2016;Minecraft|O|2011;Terraria|O|2011;Fortnite|S|2017;Warzone|S|2020;Counter-Strike 2|S|2023;Valorant|S|2020;Overwatch 2|S|2022;Apex Legends|S|2019;PUBG|S|2017;Doom Eternal|S|2020;Halo Infinite|S|2021;Half-Life Alyx|S|2020;Half-Life 2|S|2004;Portal 2|P|2011;Bioshock Infinite|S|2013;Far Cry 3|S|2012;Far Cry 6|S|2021;Battlefield 4|S|2013;Titanfall 2|S|2016;Resident Evil 4|H|2023;Resident Evil 2|H|2019;Resident Evil Village|H|2021;Silent Hill 2|H|2024;Dead Space|H|2023;Alan Wake 2|H|2023;Outlast|H|2013;Amnesia|H|2010;Five Nights at Freddy's|H|2014;Phasmophobia|H|2020;Lethal Company|H|2023;Forza Horizon 5|C|2021;Gran Turismo 7|C|2022;Need for Speed Heat|C|2019;Mario Kart 8|C|2014;Assetto Corsa|C|2014;FIFA 23|X|2022;EA FC 24|X|2023;eFootball|X|2021;NBA 2K24|X|2023;Rocket League|X|2015;Zelda Breath of the Wild|O|2017;Zelda Tears of the Kingdom|O|2023;Super Mario Odyssey|P|2017;Super Mario Bros. Wonder|P|2023;Animal Crossing|I|2020;Pokemon Scarlet|R|2022;Smash Bros Ultimate|F|2018;Street Fighter 6|F|2023;Tekken 8|F|2024;Mortal Kombat 1|F|2023;Final Fantasy VII Remake|R|2020;Final Fantasy XVI|R|2023;Persona 5|R|2016;Dragon Age Inquisition|R|2014;Mass Effect 2|R|2010;Fallout 4|R|2015;Fallout New Vegas|R|2010;Starfield|R|2023;Diablo IV|R|2023;Path of Exile|R|2013;World of Warcraft|R|2004;Genshin Impact|R|2020;Civilization VI|T|2016;Age of Empires IV|T|2021;StarCraft II|T|2010;Total War Warhammer III|T|2022;XCOM 2|T|2016;Cities Skylines|T|2015;Factorio|T|2020;League of Legends|T|2009;Dota 2|T|2013;Among Us|I|2018;Fall Guys|P|2020;Cuphead|P|2017;Dead Cells|P|2018;Disco Elysium|R|2019;Assassin's Creed Valhalla|A|2020;Assassin's Creed Odyssey|A|2018;Death Stranding|A|2019;Metal Gear Solid V|A|2015;Control|A|2019;Hogwarts Legacy|R|2023;Palworld|O|2024";
+const $=i=>document.getElementById(i);
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let base=RAW.split(";").map(s=>{const[n,g,y]=s.split("|");return{n,g,y:+y}});
+let extra=ld("gz_x",[]),dels=ld("gz_d",[]);
+let news=ld("gz_n",[{t:"نمونه خبر: به گیم‌زون خوش آمدید",d:"امروز",b:"این خبر نمونه است. از پنل مدیریت می‌توانید خبرهای واقعی خودتان را منتشر کنید."},{t:"نمونه خبر: ربات گیم‌زون فعال شد",d:"امروز",b:"از ربات پایین صفحه درباره هر بازی سوال بپرسید."},{t:"نمونه خبر: بازی جدید اضافه کنید",d:"امروز",b:"مدیر سایت می‌تواند از پنل مدیریت بازی تازه به فهرست اضافه کند."}]);
+let tix=ld("gz_t",[]);
+const games=()=>base.filter(x=>!dels.includes(x.n)).concat(extra);
+const hue=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)%360;
+const cover=x=>{const h=Math.abs(hue(x.n));return `<div class="cv" style="background:linear-gradient(135deg,hsl(${h},75%,38%),hsl(${(h+70)%360},80%,14%))"><b>${GN[x.g][1]}</b><span>${x.n}</span></div>`};
+const gs=$("gf"),ag=$("ag");
+Object.entries(GN).forEach(([k,v])=>{gs.add(new Option(v[0],k));ag.add(new Option(v[0],k))});
+function draw(){const q=$("q").value.toLowerCase(),f=gs.value;
+$("gr").innerHTML=games().filter(x=>(!f||x.g==f)&&x.n.toLowerCase().includes(q)).map(x=>`<div class="g" data-n="${x.n.replace(/"/g,'&quot;')}">${cover(x)}<div class="gi"><b dir="ltr">${x.n}</b><small>${GN[x.g][0]} • ${x.y}</small></div></div>`).join("")||"<p>بازی‌ای پیدا نشد.</p>";
+$("nw").innerHTML=news.map(n=>`<div class="n"><b>${n.t}</b><br><small>${n.d}</small><p>${n.b}</p></div>`).join("");
+$("nl").innerHTML=news.map((n,i)=>`<div class="li">${n.t}<button class="btn red" data-dn="${i}">حذف</button></div>`).join("");
+$("cl").innerHTML=extra.map((x,i)=>`<div class="li">${x.n}<button class="btn red" data-dx="${i}">حذف</button></div>`).join("")||"<small>هنوز موردی نیست.</small>";
+$("tl").innerHTML=tix.map((t,i)=>`<div class="tk ${t.r?"done":""}"><b>${t.n}</b>: ${t.m}${t.r?`<br><small style="color:#86efac">پاسخ: ${t.r}</small>`:`<div class="row"><input data-ri="${i}" placeholder="پاسخ..." style="flex:1"><button class="btn" data-rs="${i}">ارسال پاسخ</button></div>`}</div>`).join("")||"<p>درخواستی ثبت نشده.</p>"}
+const info=x=>`${x.n} (${x.y}) یک ${GN[x.g][2]}.`;
+$("gr").onclick=e=>{const c=e.target.closest(".g");if(!c)return;const x=games().find(g=>g.n==c.dataset.n);$("md").innerHTML=cover(x)+`<div class="bd"><h3 dir="ltr" style="margin:0;color:var(--y)">${x.n}</h3><b>ژانر:</b> ${GN[x.g][0]}<br><b>سال انتشار:</b> ${x.y}<br>${GN[x.g][2]}.<br><button class="btn" id="cb">بستن</button></div>`;$("ov").classList.add("on");$("cb").onclick=()=>$("ov").classList.remove("on")};
+$("ov").onclick=e=>{if(e.target==$("ov"))$("ov").classList.remove("on")};
+$("q").oninput=draw;gs.onchange=draw;
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.panel").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(b.dataset.t).classList.add("on")});
+$("aa").onclick=()=>{const n=$("an").value.trim();if(!n)return;extra.push({n,g:ag.value,y:+$("ay").value||2024});sv("gz_x",extra);$("an").value="";draw()};
+$("na").onclick=()=>{const t=$("nt").value.trim();if(!t)return;news.unshift({t,d:new Date().toLocaleDateString("fa-IR"),b:$("nb").value});sv("gz_n",news);$("nt").value=$("nb").value="";draw()};
+$("ts").onclick=()=>{const n=$("tn").value.trim(),m=$("tm").value.trim();if(!n||!m)return;tix.unshift({n,m,r:""});sv("gz_t",tix);$("tn").value=$("tm").value="";$("tr").textContent="درخواست شما ثبت شد.";draw()};
+document.body.addEventListener("click",e=>{const d=e.target.dataset;if(d.dn!=null){news.splice(+d.dn,1);sv("gz_n",news);draw()}if(d.dx!=null){extra.splice(+d.dx,1);sv("gz_x",extra);draw()}if(d.rs!=null){const v=document.querySelector(`[data-ri="${d.rs}"]`).value.trim();if(v){tix[+d.rs].r=v;sv("gz_t",tix);draw()}}});
+/* ربات */
+const add=(t,c)=>{const m=document.createElement("div");m.className="m "+c;m.textContent=t;$("ms").appendChild(m);$("ms").scrollTop=1e9};
+const KW={A:["اکشن"],R:["نقش","rpg"],S:["تیراندازی","شوتر","fps"],P:["پلتفرمر"],C:["ماشین","مسابقه","رانندگی"],T:["استراتژی"],H:["ترسناک"],X:["ورزشی","فوتبال"],O:["جهان باز","جهان‌باز","اپن ورلد"],I:["ایندی"],F:["مبارزه"]};
+function reply(t){const l=t.toLowerCase();
+const g=games().filter(x=>l.includes(x.n.toLowerCase())).sort((a,b)=>b.n.length-a.n.length)[0];
+if(g)return `${info(g)} اگر از ژانر ${GN[g.g][0]} خوشت می‌آید، ارزش امتحان دارد. بازی‌های هم‌ژانر: ${games().filter(x=>x.g==g.g&&x.n!=g.n).slice(0,3).map(x=>x.n).join("، ")}.`;
+for(const k in KW)if(KW[k].some(w=>l.includes(w))){const L=games().filter(x=>x.g==k);return `برای ژانر ${GN[k][0]} این‌ها را پیشنهاد می‌کنم: ${L.sort(()=>Math.random()-.5).slice(0,4).map(x=>x.n).join("، ")}.`}
+if(/سلام|درود/.test(l))return "سلام! اسم یک بازی را بنویس یا ژانر مورد علاقه‌ات را بگو تا راهنمایی‌ات کنم.";
+return "من فقط درباره بازی‌های همین سایت جواب می‌دهم. اسم یک بازی (مثلا Elden Ring) یا یک ژانر (مثلا ترسناک) را بنویس."}
+add("سلام! من ربات گیم‌زون هستم. درباره بازی‌ها بپرس.","b");
+$("bt").onclick=()=>$("bx").classList.toggle("on");
+const send=()=>{const v=$("bi").value.trim();if(!v)return;add(v,"u");$("bi").value="";setTimeout(()=>add(reply(v),"b"),350)};
+$("bs").onclick=send;$("bi").onkeydown=e=>{if(e.key=="Enter")send()};
+draw();
+</script>
+</body>
+</html>
