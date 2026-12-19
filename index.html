@@ -2,7 +2,9 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>گیم‌زون | مرجع بازی‌ها</title>
+<title>گیم‌زون | مرجع فارسی معرفی بازی‌های ویدیویی، اخبار و راهنمای بازی</title>
+<meta name="description" content="گیم‌زون مرجع فارسی معرفی بیش از ۱۰۰ بازی ویدیویی شامل اکشن، نقش‌آفرینی، ترسناک، تیراندازی، ورزشی و استراتژی. اطلاعات بازی‌ها، اخبار و ربات راهنمای بازی.">
+<meta name="robots" content="index,follow">
 <meta name="claude:search" content="سایت گیمینگ فارسی با حدود ۱۰۰ بازی و کاور، اخبار بازی، پنل مدیریت، پنل پشتیبانی و ربات پاسخگو درباره بازی‌ها. تم نئونی بنفش، قرمز و زرد. شبیه ویکی و کاتالوگ بازی.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
@@ -27,6 +29,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--y);box-s
 .g{background:var(--card);border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid #a855f733;transition:.25s}
 .g:hover{transform:translateY(-5px);border-color:var(--y);box-shadow:0 0 18px #ef444488}
 .cv{height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:8px;position:relative}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cv.hi b,.cv.hi span{display:none}
 .cv b{font-size:2.4rem;filter:drop-shadow(0 0 8px #000)}.cv span{font-size:.78rem;direction:ltr;font-weight:700;text-shadow:0 1px 4px #000}
 .gi{padding:9px 10px;font-size:.85rem}.gi small{color:#c4b5fd;display:block}
 h2{margin:30px 0 12px;font-size:1.3rem;color:var(--y)}
@@ -59,6 +62,11 @@ h2{margin:30px 0 12px;font-size:1.3rem;color:var(--y)}
 <header><h1>🎮 گیم‌زون</h1>
 <nav><button class="on" data-t="home">بازی‌ها</button><button data-t="admin">پنل مدیریت</button><button data-t="sup">پنل پشتیبانی</button></nav></header>
 <main>
+<section style="margin-bottom:22px;line-height:2;color:#ddd6fe">
+<h2 style="margin-top:0">گیم‌زون؛ مرجع فارسی معرفی بازی‌های ویدیویی</h2>
+<p>گیم‌زون یک سایت فارسی برای آشنایی با بازی‌های ویدیویی محبوب است. در این سایت اطلاعات بیش از ۱۰۰ بازی در ژانرهای اکشن-ماجراجویی، نقش‌آفرینی، تیراندازی، ترسناک، ورزشی، مسابقه‌ای، استراتژی، جهان‌باز، مبارزه‌ای و پلتفرمر را می‌بینید. برای هر بازی ژانر و سال انتشار نوشته شده و می‌توانید با جستجو و فیلتر ژانر، بازی مورد علاقه‌تان را سریع پیدا کنید.</p>
+<p>بازی‌هایی مثل The Witcher 3، Elden Ring، God of War، Red Dead Redemption 2، Minecraft، Resident Evil 4، Forza Horizon 5 و FIFA در فهرست سایت هستند. بخش اخبار آخرین مطالب مربوط به بازی‌ها را نشان می‌دهد و ربات راهنما به سوال‌هایی مثل «این بازی چطوره؟» پاسخ می‌دهد.</p>
+</section>
 <section id="home" class="panel on" style="background:none;border:0;box-shadow:none;padding:0">
 <div class="tools"><input id="q" placeholder="جستجوی بازی..." style="flex:1;min-width:160px"><select id="gf"><option value="">همه ژانرها</option></select></div>
 <div class="grid" id="gr"></div>
@@ -81,6 +89,7 @@ h2{margin:30px 0 12px;font-size:1.3rem;color:var(--y)}
 <h2 style="margin-top:0">🎧 پنل پشتیبانی</h2><div id="tl"></div>
 </section>
 </main>
+<footer dir="ltr" style="text-align:center;padding:20px 5vw 90px;color:#c4b5fd;border-top:1px solid #a855f733"><b style="color:var(--y)">GameZone</b> &middot; Site Manager: <b>Mohammad Asrari</b></footer>
 <div id="ov"><div id="md"></div></div>
 <div id="bot"><div id="bx"><div id="ms"></div><form id="bf" onsubmit="return false"><input id="bi" placeholder="مثلا: بازی God of War چطوره؟"><button class="btn" id="bs">➤</button></form></div><button id="bt">🤖</button></div>
 <script>
@@ -95,7 +104,8 @@ let news=ld("gz_n",[{t:"نمونه خبر: به گیم‌زون خوش آمدی�
 let tix=ld("gz_t",[]);
 const games=()=>base.filter(x=>!dels.includes(x.n)).concat(extra);
 const hue=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)%360;
-const cover=x=>{const h=Math.abs(hue(x.n));return `<div class="cv" style="background:linear-gradient(135deg,hsl(${h},75%,38%),hsl(${(h+70)%360},80%,14%))"><b>${GN[x.g][1]}</b><span>${x.n}</span></div>`};
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const cover=x=>{const h=Math.abs(hue(x.n));return `<div class="cv" style="background:linear-gradient(135deg,hsl(${h},75%,38%),hsl(${(h+70)%360},80%,14%))"><img src="images/${slug(x.n)}.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('hi')"><b>${GN[x.g][1]}</b><span>${x.n}</span></div>`};
 const gs=$("gf"),ag=$("ag");
 Object.entries(GN).forEach(([k,v])=>{gs.add(new Option(v[0],k));ag.add(new Option(v[0],k))});
 function draw(){const q=$("q").value.toLowerCase(),f=gs.value;
@@ -108,7 +118,14 @@ const info=x=>`${x.n} (${x.y}) یک ${GN[x.g][2]}.`;
 $("gr").onclick=e=>{const c=e.target.closest(".g");if(!c)return;const x=games().find(g=>g.n==c.dataset.n);$("md").innerHTML=cover(x)+`<div class="bd"><h3 dir="ltr" style="margin:0;color:var(--y)">${x.n}</h3><b>ژانر:</b> ${GN[x.g][0]}<br><b>سال انتشار:</b> ${x.y}<br>${GN[x.g][2]}.<br><button class="btn" id="cb">بستن</button></div>`;$("ov").classList.add("on");$("cb").onclick=()=>$("ov").classList.remove("on")};
 $("ov").onclick=e=>{if(e.target==$("ov"))$("ov").classList.remove("on")};
 $("q").oninput=draw;gs.onchange=draw;
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.panel").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(b.dataset.t).classList.add("on")});
+let authed=false;try{authed=sessionStorage.getItem("gz_a")=="1"}catch(e){}
+const HASH="12af27c2ba9035aeade63c90f3e4968f43ff9ec5605756f01c08b84ea436121d";
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("gamezone:"+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function show(b){document.querySelectorAll("nav button,.panel").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(b.dataset.t).classList.add("on")}
+function login(b){$("md").innerHTML='<div class="bd"><h3 style="margin:0;color:var(--y)">🔒 ورود مدیر</h3><p>رمز عبور را وارد کنید.</p><input id="lp" type="password" dir="ltr" style="width:100%"><p id="le" style="color:#f87171;margin:6px 0"></p><button class="btn" id="lg">ورود</button> <button class="btn red" id="lc">انصراف</button></div>';$("ov").classList.add("on");
+const go=async()=>{let ok=false;try{ok=(await sha($("lp").value))==HASH}catch(e){}if(ok){authed=true;try{sessionStorage.setItem("gz_a","1")}catch(e){}$("ov").classList.remove("on");show(b)}else $("le").textContent="رمز اشتباه است."};
+$("lg").onclick=go;$("lp").onkeydown=e=>{if(e.key=="Enter")go()};$("lc").onclick=()=>$("ov").classList.remove("on");$("lp").focus()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.t!="home"&&!authed)login(b);else show(b)});
 $("aa").onclick=()=>{const n=$("an").value.trim();if(!n)return;extra.push({n,g:ag.value,y:+$("ay").value||2024});sv("gz_x",extra);$("an").value="";draw()};
 $("na").onclick=()=>{const t=$("nt").value.trim();if(!t)return;news.unshift({t,d:new Date().toLocaleDateString("fa-IR"),b:$("nb").value});sv("gz_n",news);$("nt").value=$("nb").value="";draw()};
 $("ts").onclick=()=>{const n=$("tn").value.trim(),m=$("tm").value.trim();if(!n||!m)return;tix.unshift({n,m,r:""});sv("gz_t",tix);$("tn").value=$("tm").value="";$("tr").textContent="درخواست شما ثبت شد.";draw()};
